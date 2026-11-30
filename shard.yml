@@ -1,0 +1,17 @@
+name: shwaggi_nz
+version: 0.1.0
+
+authors:
+  - D-Shwagginz <mynameisformat@gmail.com>
+
+targets:
+  shwaggi_nz:
+    main: src/shwaggi_nz.cr
+
+dependencies:
+  crymble-ui:
+    github: wolfgang371/crymbleui
+
+crystal: '>= 1.22.2'
+
+license: MIT

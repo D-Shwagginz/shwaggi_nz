@@ -1,0 +1,28 @@
+name: Deploy site
+on: 
+  push:
+    branches: 
+      - main
+      - master
+jobs:
+  build:
+    name: Deploy site
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download source
+        uses: actions/checkout@v2
+      - name: Install Crystal
+        uses: oprypin/install-crystal@v1
+      - name: Install Crystal libs
+        run: shards install
+      - name: Build site
+        run: |
+          ./bin/crymble-web setup
+          ./bin/crymble-web build ./src/shwaggi_nz.cr
+      - name: Deploy site
+        uses: crazy-max/ghaction-github-pages@v1.2.5
+        with:
+          target_branch: gh-pages
+          build_dir: ./bin/web/shwaggi_nz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
