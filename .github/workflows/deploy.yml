@@ -16,7 +16,7 @@ jobs:
       - name: Install Crymble libs
         run: |
           shards install
-          sudo apt install llvm-config-18 llvm-18-dev
+          sudo apt update && sudo apt install llvm-config-18 llvm-18-dev
       - name: Build site
         run: |
           ./bin/crymble-web setup
