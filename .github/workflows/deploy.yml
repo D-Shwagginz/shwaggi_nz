@@ -13,12 +13,14 @@ jobs:
         uses: actions/checkout@v2
       - name: Install Crystal
         uses: oprypin/install-crystal@v1
-      - name: Install Crystal libs
-        run: shards install
+      - name: Install crymble libs
+        run: |
+          shards install
+          apt install llvm-config-18 llvm-18-dev
       - name: Build site
         run: |
           ./bin/crymble-web setup
-          ./bin/crymble-web build ./src/shwaggi_nz.cr
+          ./bin/crymble-web build ./src/shwaggi_nz.cr --release
       - name: Deploy site
         uses: crazy-max/ghaction-github-pages@v1.2.5
         with:
