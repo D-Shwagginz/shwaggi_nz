@@ -1,6 +1,11 @@
-# TODO: Write documentation for `ShwaggiNz`
-module ShwaggiNz
-  VERSION = "0.1.0"
+require "crymble-ui"
 
-  # TODO: Put your code here
+class Shwaggi_nz < CrymbleUI::App
+  def build : CrymbleUI::Widget
+    window("Hello World", 400, 200) do
+      text("Hello, CrymbleUI!")
+    end
+  end
 end
+
+CrymbleUI.run(Shwaggi_nz.new)
