@@ -7,7 +7,7 @@ on:
 jobs:
   build:
     name: Deploy site
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Download source
         uses: actions/checkout@v2
@@ -16,7 +16,7 @@ jobs:
       - name: Install Crymble libs
         run: |
           shards install
-          sudo apt update && sudo apt install llvm-config-18 llvm-18-dev
+          sudo apt install llvm-config-18 llvm-18-dev
       - name: Build site
         run: |
           ./bin/crymble-web setup
