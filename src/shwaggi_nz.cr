@@ -16,44 +16,90 @@ end
 include CrymbleUI
 
 class Shwaggi_nz < App
-  class ::CrymbleUI::Image
-    @clicked : Proc(Nil)?
-
-    def on_click
-      @clicked.try &.call
-    end
-
-    def on_click(&func : Proc(Nil))
-      @clicked = func
-    end
-  end
-
   DOOCR_LOGO = embed_image("./rsrc/doo-cr.png")
-  @doocr : WindowPanel?
+  ME         = embed_image("./rsrc/Shwagginz.jpg")
+
+  state about_popup : Bool = false
 
   def build : Widget
     window("Hello World", 1280, 720) do
-      vstack do
-        text "Projects"
-        image(DOOCR_LOGO, width: 64.0, height: 64.0).on_click do
-          @doocr.try &.open
-        end
-      end
-      @doocr = window_panel(title: "Panel A",
-        x: 20.0, y: 20.0,
-        width: 200.0, height: 150.0,
-        closeable: true, id: "tools") do
-        vstack(padding: 10.0) do
-          text("I'm Panel A")
-          text("Drag my title bar!")
+      menubar do
+        menu("Shwaggi.nz") do
+          menu_item("About") { self.about_popup = !self.about_popup }
         end
       end
 
-      @doocr.try &.on_closed do
-        @doocr.try &.closed = true
-        Widget.app?.try(&.request_rebuild)
+      if about_popup
+        popup(x: 150.0, y: 120.0, padding: 10.0) do
+          vstack do
+            text("\nshwaggi.nz powered by Crymbleui, Crystal,\nand served through Github Pages")
+            button("Close") { self.about_popup = false }
+          end
+        end
       end
-      @doocr.try &.closed = true
+
+      hstack do
+        expanded(fill_area: true) do
+          tabs do
+            tab("About Me") do
+              expanded do
+                vstack do
+                  image(ME, width: 1080, height: 1057)
+                  expanded do
+                    scroll_view do
+                      vstack do
+                        text("Hello! I'm Devin Shwagginz.", font_scale: 0)
+                        flow(hspacing: 4.0, vspacing: 2.0) do
+                          "I'm a programmer, game dev, computer tech, and enthusiast of retro technology".split(" ").each do |word|
+                            text(word)
+                          end
+                        end
+
+                        flow(hspacing: 4.0, vspacing: 2.0) do
+                          "Languages - Crystal, C".split(" ").each do |word|
+                            text(word)
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+        expanded(fill_area: true, flex: 4) do
+          tabs do
+            tab("Doo-cr") do
+              expanded do
+                vstack do
+                  image(DOOCR_LOGO, width: 520.0, height: 520.0/2.99576271186)
+                  expanded do
+                    scroll_view do
+                      vstack do
+                        flow(hspacing: 4.0, vspacing: 2.0) do
+                          "Doo-cr is a source port of DOOM written entirely in Crystal.\n
+It was written using a ".split(" ").each do |word|
+                            text(word)
+                          end
+                        end
+                        button(
+  "Visit Documentation",
+  background_color: CrymbleUI::Color.new(0, 0, 0, 0),
+  text_color: CrymbleUI::Color.new(60, 130, 240, 255),
+  padding: 0.0
+) do
+    Process.run("xdg-open", ["https://github.com/wolfgang371/crymbleui"])
+end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
     end
   end
 end
