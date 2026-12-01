@@ -44,10 +44,13 @@ class Shwaggi_nz < App
       end
 
       if about_popup
-        popup(x: 150.0, y: 120.0, padding: 10.0) do
+        popup(x: 150.0, y: 120.0, padding: 10.0, width: 300.0, height: 120.0) do
           vstack do
-            text("\nshwaggi.nz powered by Crymbleui, Crystal,\nand served through Github Pages")
+            wrapped_text("shwaggi.nz is powered by Crymbleui, Crystal, and served through Github Pages")
+            hstack do
             button("Close") { self.about_popup = false }
+            text("(C) 2026 Devin Shwagginz")
+            end
           end
         end
       end
@@ -63,7 +66,7 @@ class Shwaggi_nz < App
                     scroll_view do
                       vstack do
                         wrapped_text("Hello! I'm Devin Shwagginz.\n" +
-                                     "I'm a programmer, game dev, computer tech, and enthusiast of retro technology\n" +
+                                     "I'm a programmer, game dev, computer tech, and enthusiast of retro technology.\n" +
                                      "Languages - Crystal, C\n" +
                                      "Experience - Unreal Engine, Hardware Level Handling of Electronics, " +
                                      "Electronic Repairs")
@@ -85,11 +88,11 @@ class Shwaggi_nz < App
                     scroll_view do
                       vstack do
                         wrapped_text("Doo-cr is a source port of DOOM written entirely in Crystal.\n" +
-                                     "It is an full port of the DOOM engine, not just of the renderer which is common in things that claim to be a cross-language \"source port\"\n" +
+                                     "It is an full port of the DOOM engine, not just of the renderer which is common in things that claim to be a cross-language \"source port.\"\n" +
                                      "It was written using a system I developed called Two-Way-Bindings. " +
                                      "I would take C function, bind them to crystal, then one by one rewrite the functions " +
                                      "in Crystal, turning the definitions in C into extern declarations and using fun at the " +
-                                     "Crystal top level to make it export it's the method so that C can effectively bind to it with extern\n" +
+                                     "Crystal top level to make it export it's the method so that C can effectively bind to it with extern.\n" +
                                      "Doo-cr is fully compatible with DOOM, DOOM II, Final Doom, as well as mods/patch wads and dehacked files. " +
                                      "It also provides a minor dsl for creating engine-level modifications to the source port itself. " +
                                      "It uses raylib-cr and libADLMIDI for the backend and CrymbleUI for the GUI (same as this site!). " +
@@ -151,7 +154,7 @@ class Shwaggi_nz < App
                     scroll_view do
                       vstack do
                         wrapped_text("The sh!tboy is a handheld made out of cardboard. It features 4 face buttons, start, select, a dpad, and two trigger buttons. " +
-                                     "It is powered by a built in Raspberry pi nano and has a built in speaker, headphone output, a usb c rechargable battery, and an easily accessible sd card slot")
+                                     "It is powered by a built in Raspberry pi nano and has a built in speaker, headphone output, a usb c rechargable battery, and an easily accessible sd card slot.")
                       end
                     end
                   end
@@ -214,7 +217,7 @@ class Shwaggi_nz < App
                   expanded do
                     scroll_view do
                       vstack do
-                        wrapped_text("I have created a few Crystal bindings to C libraries such as bindings to wfc (Wave Function Collapse), libserialport, and ode (Open Dynamics Engine)")
+                        wrapped_text("I have created a few Crystal bindings to C libraries such as bindings to wfc (Wave Function Collapse), libserialport, and ode (Open Dynamics Engine).")
                       end
                     end
                   end
