@@ -35,7 +35,7 @@ class Shwaggi_nz < App
   state about_popup : Bool = false
 
   def build : Widget
-    window("Hello World", 1280, 720) do
+    window("Shwaggi.nz", 1280, 720) do
       Theme.set(:dark)
       menubar do
         menu("Shwaggi.nz") do
@@ -48,8 +48,8 @@ class Shwaggi_nz < App
           vstack do
             wrapped_text("shwaggi.nz is powered by Crymbleui, Crystal, and served through Github Pages")
             hstack do
-            button("Close") { self.about_popup = false }
-            text("(C) 2026 Devin Shwagginz")
+              button("Close") { self.about_popup = false }
+              text("(C) 2026 Devin Shwagginz")
             end
           end
         end
