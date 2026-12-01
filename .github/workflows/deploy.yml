@@ -27,5 +27,6 @@ jobs:
         with:
           target_branch: gh-pages
           build_dir: ./bin/web/shwaggi_nz
+          fqdn: shwaggi.nz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
