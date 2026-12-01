@@ -19,6 +19,14 @@ class Shwaggi_nz < App
   DOOCR_LOGO = embed_image("./rsrc/doo-cr.png")
   ME         = embed_image("./rsrc/Shwagginz.jpg")
 
+  def wrapped_text(text : String)
+    text.split("\n").each do |chunk|
+      flow(hspacing: 6.0, vspacing: 2.0) do
+        chunk.split(" ").each { |word| text(word) }
+      end
+    end
+  end
+
   state about_popup : Bool = false
 
   def build : Widget
@@ -48,18 +56,9 @@ class Shwaggi_nz < App
                   expanded do
                     scroll_view do
                       vstack do
-                        text("Hello! I'm Devin Shwagginz.", font_scale: 0)
-                        flow(hspacing: 4.0, vspacing: 2.0) do
-                          "I'm a programmer, game dev, computer tech, and enthusiast of retro technology".split(" ").each do |word|
-                            text(word)
-                          end
-                        end
-
-                        flow(hspacing: 4.0, vspacing: 2.0) do
-                          "Languages - Crystal, C".split(" ").each do |word|
-                            text(word)
-                          end
-                        end
+                        wrapped_text("Hello! I'm Devin Shwagginz.\n" +
+                                     "I'm a programmer, game dev, computer tech, and enthusiast of retro technology\n" +
+                                     "Languages - Crystal, C")
                       end
                     end
                   end
@@ -77,20 +76,12 @@ class Shwaggi_nz < App
                   expanded do
                     scroll_view do
                       vstack do
-                        flow(hspacing: 4.0, vspacing: 2.0) do
-                          "Doo-cr is a source port of DOOM written entirely in Crystal.\n
-It was written using a ".split(" ").each do |word|
-                            text(word)
-                          end
-                        end
-                        button(
-  "Visit Documentation",
-  background_color: CrymbleUI::Color.new(0, 0, 0, 0),
-  text_color: CrymbleUI::Color.new(60, 130, 240, 255),
-  padding: 0.0
-) do
-    Process.run("xdg-open", ["https://github.com/wolfgang371/crymbleui"])
-end
+                        wrapped_text("Doo-cr is a source port of DOOM written entirely in Crystal.\n" +
+                        "It is an full port of the DOOM engine, not just of the renderer which is common in things that claim to be a cross-language \"source port\"\n" +
+                                     "It was written using a system I developed called Two-Way-Bindings. " +
+                                     "I would take C function, bind them to crystal, then one by one rewrite the functions " +
+                                     "in Crystal, turning the definitions in C into extern declarations and using fun at the " +
+                                     "Crystal top level to make it export it's the method so that C can effectively bind to it with extern")
                       end
                     end
                   end
